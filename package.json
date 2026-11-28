@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.1",
   "private": true,
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.23.0",
   "main": "electron/index.ts",
   "scripts": {
     "postinstall": "nuxt prepare",
@@ -18,25 +18,25 @@
     "build": "run-s --silent nuxt:build electron:build"
   },
   "dependencies": {
-    "@iconify-json/lucide": "1.2.157",
-    "@nuxt/ui": "4.13.0",
-    "@vueuse/core": "15.0.0",
-    "nuxt": "4.6.4",
-    "pinyin-pro": "3.29.5",
-    "smol-toml": "1.9.1",
-    "taglib-wasm": "2.4.1",
-    "tailwindcss": "4.3.5"
+    "@iconify-json/lucide": "^1.2.160",
+    "@nuxt/ui": "^4.13.1",
+    "@vueuse/core": "^15.1.0",
+    "nuxt": "^4.7.0",
+    "pinyin-pro": "^3.29.5",
+    "smol-toml": "^1.9.1",
+    "taglib-wasm": "^2.5.1",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "10.0.0",
-    "@electron-forge/cli": "8.0.1",
-    "@electron-forge/maker-zip": "8.0.1",
-    "@tsconfig/node-ts": "23.6.5",
-    "@tsconfig/node24": "24.0.6",
-    "electron": "45.4.1",
-    "eslint": "10.15.0",
-    "npm-run-all2": "9.0.4",
-    "typescript": "6.0.3",
-    "vue-tsc": "3.3.14"
+    "@antfu/eslint-config": "^10.0.0",
+    "@electron-forge/cli": "^8.0.1",
+    "@electron-forge/maker-zip": "^8.0.1",
+    "@tsconfig/node-ts": "^23.6.5",
+    "@tsconfig/node24": "^24.0.6",
+    "electron": "^45.5.0",
+    "eslint": "^10.15.0",
+    "npm-run-all2": "^9.1.0",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.3.14"
   }
 }
