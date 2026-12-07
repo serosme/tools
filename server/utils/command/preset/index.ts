@@ -12,27 +12,6 @@ const presetTree: CommandPaletteItem[] = [
     action: openCodeFromClipboard,
   },
   {
-    label: 'Clash',
-    icon: 'i-lucide-shield',
-    children: [
-      {
-        label: 'TUN On',
-        icon: 'i-lucide-shield',
-        action: () => startClash(true),
-      },
-      {
-        label: 'Start',
-        icon: 'i-lucide-play',
-        action: () => startClash(false),
-      },
-      {
-        label: 'Stop',
-        icon: 'i-lucide-square',
-        action: stopClash,
-      },
-    ],
-  },
-  {
     label: 'Update',
     icon: 'i-lucide-refresh-cw',
     children: [
