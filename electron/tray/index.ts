@@ -49,6 +49,13 @@ function refresh() {
     })),
     { type: 'separator' },
     {
+      label: 'Restart',
+      click: () => {
+        app.relaunch()
+        app.quit()
+      },
+    },
+    {
       label: 'Quit',
       click: () => app.quit(),
     },
