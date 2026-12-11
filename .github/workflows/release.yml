@@ -2,6 +2,7 @@ name: Release
 
 on:
   push:
+    branches: [main]
 
 permissions:
   contents: write
@@ -43,23 +44,23 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          $zip = 'out/make/zip/win32/x64/tools-win32-x64-0.0.1.zip'
-          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          $zip = Get-ChildItem 'apps/desktop/out/make/zip/win32/x64/*.zip' | Select-Object -First 1
+          $hash = (Get-FileHash $zip.FullName -Algorithm SHA256).Hash.ToLower()
 
           $manifest = @"
           {
             "version": "$env:VERSION",
             "architecture": {
               "64bit": {
-                "url": "https://github.com/serosme/tools/releases/latest/download/tools-win32-x64-0.0.1.zip",
+                "url": "https://github.com/serosme/tools/releases/latest/download/$($zip.Name)",
                 "hash": "$hash"
               }
             },
-            "shortcuts": [["tools.exe", "Tools"]]
+            "shortcuts": [["mingling.exe", "Mingling"]]
           }
           "@
 
-          [System.IO.File]::WriteAllText("$PWD/tools.json", $manifest, (New-Object System.Text.UTF8Encoding($false)))
+          [System.IO.File]::WriteAllText("$PWD/mingling.json", $manifest, (New-Object System.Text.UTF8Encoding($false)))
 
       - name: Delete existing release
         shell: pwsh
@@ -77,7 +78,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          $zip = Get-ChildItem 'apps/desktop/out/make/zip/win32/x64/*.zip' | Select-Object -First 1
           gh release create latest `
             --latest `
-            out/make/zip/win32/x64/tools-win32-x64-0.0.1.zip `
-            tools.json
+            $zip.FullName `
+            mingling.json
