@@ -23,7 +23,16 @@ const presetTree: CommandPaletteItem[] = [
       {
         label: 'Mise',
         icon: 'i-lucide-code',
-        action: () => openTerminal('mise upgrade; mise prune'),
+        action: () => openTerminal([
+          // upgrade what's installable
+          'mise upgrade',
+          'mise prune',
+          // previews: list only, no install
+          '$env:MISE_PRERELEASES = \'true\'',
+          '$env:MISE_MINIMUM_RELEASE_AGE = \'0\'',
+          'mise outdated --bump',
+          'Write-Host "Upgrade: mise upgrade <tool>" -ForegroundColor DarkGray',
+        ].join('; ')),
       },
       {
         label: 'Winget',
