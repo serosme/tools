@@ -52,7 +52,7 @@ jobs:
             "version": "$env:VERSION",
             "architecture": {
               "64bit": {
-                "url": "https://github.com/serosme/tools/releases/latest/download/$($zip.Name)",
+                "url": "https://github.com/serosme/jindao/releases/latest/download/$($zip.Name)",
                 "hash": "$hash"
               }
             },
