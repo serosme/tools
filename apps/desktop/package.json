@@ -15,6 +15,6 @@
     "@electron-forge/maker-zip": "^8.0.1",
     "@tsconfig/node-ts": "^23.6.5",
     "@tsconfig/node24": "^24.0.6",
-    "electron": "^45.6.2"
+    "electron": "^45.7.0"
   }
 }

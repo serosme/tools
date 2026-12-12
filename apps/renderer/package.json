@@ -10,12 +10,12 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.164",
-    "@nuxt/ui": "^4.13.1",
+    "@iconify-json/lucide": "^1.2.165",
+    "@nuxt/ui": "^4.13.2",
     "@vueuse/core": "^15.1.0",
     "nuxt": "^4.7.1",
     "pinyin-pro": "^3.29.5",
-    "taglib-wasm": "^2.6.0",
+    "taglib-wasm": "^2.7.1",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
