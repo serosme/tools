@@ -56,11 +56,11 @@ jobs:
                 "hash": "$hash"
               }
             },
-            "shortcuts": [["mingling.exe", "Mingling"]]
+            "shortcuts": [["jindao.exe", "Jindao"]]
           }
           "@
 
-          [System.IO.File]::WriteAllText("$PWD/mingling.json", $manifest, (New-Object System.Text.UTF8Encoding($false)))
+          [System.IO.File]::WriteAllText("$PWD/jindao.json", $manifest, (New-Object System.Text.UTF8Encoding($false)))
 
       - name: Delete existing release
         shell: pwsh
@@ -82,4 +82,4 @@ jobs:
           gh release create latest `
             --latest `
             $zip.FullName `
-            mingling.json
+            jindao.json

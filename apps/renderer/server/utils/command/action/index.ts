@@ -1,6 +1,6 @@
 import type { CommandPaletteItem } from '@nuxt/ui'
 
-const presetTree: CommandPaletteItem[] = [
+const actionTree: CommandPaletteItem[] = [
   {
     label: 'Pi',
     icon: 'i-lucide-square-terminal',
@@ -48,20 +48,20 @@ const presetTree: CommandPaletteItem[] = [
   },
 ]
 
-export function getPresetTree() {
-  return presetTree
+export function getActionTree() {
+  return actionTree
 }
 
-export function runPreset(label: string): void {
-  findPresetAction(presetTree, label)?.()
+export function runAction(label: string): void {
+  findAction(actionTree, label)?.()
 }
 
-function findPresetAction(entries: CommandPaletteItem[], label: string): (() => void) | undefined {
+function findAction(entries: CommandPaletteItem[], label: string): (() => void) | undefined {
   for (const entry of entries) {
     if (entry.label === label)
       return entry.action as (() => void) | undefined
 
-    const found = entry.children && findPresetAction(entry.children, label)
+    const found = entry.children && findAction(entry.children, label)
     if (found)
       return found
   }

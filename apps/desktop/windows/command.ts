@@ -1,6 +1,6 @@
 import { getWindow, openWindow } from './index.ts'
 
-const COMMAND_WINDOW = 'Command Palette'
+const COMMAND_WINDOW = 'Palette'
 
 /** 命令面板窗口：隐藏创建、不进任务栏、失焦自动收起 */
 async function createCommandWindow() {

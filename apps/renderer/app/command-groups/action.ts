@@ -1,7 +1,7 @@
 import type { CommandPaletteItem } from '@nuxt/ui'
 
 export default function () {
-  const { data } = useSelfFetch<CommandPaletteItem[]>('/api/command/preset', {
+  const { data } = useSelfFetch<CommandPaletteItem[]>('/api/command/action', {
     default: () => [],
   })
   const { open } = useSettingsModal()
@@ -17,7 +17,7 @@ export default function () {
   ])
 
   return {
-    id: 'preset',
+    id: 'action',
     label: 'Action',
     order: 1,
     countItems: true,
@@ -35,7 +35,7 @@ function toCommandItem(entry: CommandPaletteItem): CommandPaletteItem {
 
   return {
     ...entry,
-    onSelect: () => selfFetch('/api/command/preset/run', {
+    onSelect: () => selfFetch('/api/command/action/run', {
       query: { label: entry.label },
     }),
   }

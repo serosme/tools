@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useHead({ title: 'Command Palette' })
+useHead({ title: 'Palette' })
 
 const { searchTerm, paletteKey, groups, resetPalette, resultLimit } = useCommand()
 const { isOpen: settingsOpen } = useSettingsModal()

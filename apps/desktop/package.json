@@ -1,6 +1,6 @@
 {
-  "name": "@mingling/desktop",
-  "productName": "mingling",
+  "name": "@jindao/desktop",
+  "productName": "jindao",
   "type": "module",
   "version": "0.0.1",
   "private": true,

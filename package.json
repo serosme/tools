@@ -1,15 +1,15 @@
 {
-  "name": "mingling",
+  "name": "jindao",
   "type": "module",
   "private": true,
   "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "run-p --race --silent dev:*",
-    "dev:renderer": "pnpm -F @mingling/renderer dev",
-    "dev:desktop": "pnpm -F @mingling/desktop dev",
+    "dev:renderer": "pnpm -F @jindao/renderer dev",
+    "dev:desktop": "pnpm -F @jindao/desktop dev",
     "build": "run-s --silent build:renderer build:desktop",
-    "build:renderer": "pnpm -F @mingling/renderer build",
-    "build:desktop": "pnpm -F @mingling/desktop build",
+    "build:renderer": "pnpm -F @jindao/renderer build",
+    "build:desktop": "pnpm -F @jindao/desktop build",
     "typecheck": "pnpm -r --if-present run typecheck",
     "lint": "eslint",
     "lint:fix": "eslint --fix"
